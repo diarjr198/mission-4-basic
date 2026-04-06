@@ -1,12 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To Do List App</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
-    
-</body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>To Do List App</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div class="container">
+            <div class="profile-card">
+                <div class="avatar">D</div>
+                <div class="profile-info">
+                    <h2>Diar Julianto Rahadi</h2>
+                    <p>Junior Developer</p>
+                </div>
+            </div>
+
+            <div class="time-card">
+                <div class="time-icon">📅</div>
+                <div class="time-info">
+                    <div id="hari"></div>
+                    <div id="tanggal"></div>
+                </div>
+            </div>
+
+            <div class="input-card">
+                <h3>Tambah To Do</h3>
+                <textarea
+                    id="inputTugas"
+                    placeholder="Tuliskan tugas kamu di sini..."
+                ></textarea>
+                <div class="priority-section">
+                    <label>Level Prioritas</label>
+                    <div class="priority-buttons">
+                        <button
+                            class="priority-btn low"
+                            onclick="setPriority('low')"
+                        >
+                            🟢 Low
+                        </button>
+                        <button
+                            class="priority-btn medium"
+                            onclick="setPriority('medium')"
+                        >
+                            🟡 Medium
+                        </button>
+                        <button
+                            class="priority-btn high"
+                            onclick="setPriority('high')"
+                        >
+                            🔴 High
+                        </button>
+                    </div>
+                </div>
+                <button class="btn-submit" onclick="tambahTodo()">
+                    + Submit
+                </button>
+            </div>
+
+            <div class="section-card">
+                <div class="section-header">
+                    <h3 class="todo-title">📋 To Do List — Hari Ini</h3>
+                    <div class="header-buttons">
+                        <button
+                            class="btn-hapus-hari-ini"
+                            onclick="hapusTodoHariIni()"
+                        >
+                            🗑 Hapus Semua
+                        </button>
+                        <button class="btn-reset-all" onclick="resetSemua()">
+                            🔄 Reset All
+                        </button>
+                    </div>
+                </div>
+                <div class="item-list" id="todoList">
+                    <div class="empty-state">
+                        Belum ada tugas untuk hari ini.
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-header">
+                    <h3 class="done-title">✅ Done</h3>
+                </div>
+                <div class="item-list" id="doneList">
+                    <div class="empty-state">Belum ada tugas selesai.</div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-header">
+                    <h3 class="overdue-title">⚠️ Overdue / Late</h3>
+                </div>
+                <div class="item-list" id="overdueList">
+                    <div class="empty-state">
+                        Tidak ada tugas yang terlambat.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script type="text/javascript" src="app.js"></script>
+    </body>
 </html>
